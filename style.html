@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thana-Thaya? | Premium Food Delivery</title>
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                orange: '#FF8A00',
+                lightOrange: '#FFB347',
+                cream: '#FFF9F2',
+                cardBg: '#FFFFFF',
+                textDark: '#1E293B',
+                accent: '#F97316',
+                success: '#22C55E',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              fancy: ['Poppins', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <!-- Google Fonts: Poppins (headings) & Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+      integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- Project Stylesheet for Custom scrollbars and animations -->
+    <link rel="stylesheet" href="scrollbar.css" />
+  </head>
+  <body class="bg-brand-cream font-sans text-brand-textDark antialiased">
+    <!-- Floating Back to Top Button -->
+    <a href="#" id="home_main" class="fixed right-5 bottom-5 text-white bg-brand-orange/80 hover:bg-brand-orange p-3.5 px-4 rounded-xl cursor-pointer transition-all duration-300 hover:-translate-y-1 z-50 shadow-md">
+      <i class="fa-solid fa-arrow-up"></i>
+    </a>
+
+    <!-- Home / Hero Section -->
+    <section id="Home" class="w-full min-h-screen relative flex flex-col justify-start pt-24 md:pt-32 pb-16 overflow-x-hidden bg-gradient-to-b from-[#FFEBD4]/40 via-brand-cream to-brand-cream">
+      
+      <!-- Navigation Bar -->
+      <nav class="bg-brand-cream/80 backdrop-blur-lg fixed top-0 right-0 left-0 border-b border-[#FF8A00]/10 shadow-sm z-50">
+        <div class="w-full px-6 md:px-16 lg:px-24 py-3.5 flex justify-between items-center">
+          
+          <!-- Mockup Pan Logo -->
+          <div class="logo font-fancy font-bold text-2xl text-brand-orange flex items-center gap-1 select-none">
+            <span>Fo</span>
+            <span class="relative inline-flex items-center justify-center w-6 h-6 rounded-full border-2 border-brand-orange mt-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-orange"></span>
+              <span class="absolute -top-1.5 right-[-2.5px] w-1.5 h-3.5 bg-brand-orange rotate-45 rounded-sm"></span>
+            </span>
+            <span>d</span>
+          </div>
+
+          <!-- Desktop Navigation Links -->
+          <ul class="hidden md:flex space-x-8 text-brand-textDark font-fancy font-semibold text-[15px]">
+            <li><a href="#Home" class="hover:text-brand-orange transition-colors duration-200 relative pb-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-brand-orange hover:after:w-full after:transition-all after:duration-300">Home</a></li>
+            <li><a href="#About" class="hover:text-brand-orange transition-colors duration-200 relative pb-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-brand-orange hover:after:w-full after:transition-all after:duration-300">About</a></li>
+            <li><a href="#Gallary" class="hover:text-brand-orange transition-colors duration-200 relative pb-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-brand-orange hover:after:w-full after:transition-all after:duration-300">Gallery</a></li>
+            <li><a href="#Review" class="hover:text-brand-orange transition-colors duration-200 relative pb-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-brand-orange hover:after:w-full after:transition-all after:duration-300">Review</a></li>
+          </ul>
+
+          <div class="flex items-center space-x-5">
+            <!-- Icons & Login Button -->
+            <div class="flex items-center space-x-4">
+              <i class="fa-solid fa-heart text-slate-500 hover:text-brand-accent cursor-pointer transition-colors duration-300 text-lg"></i>
+              <a href="#Order" class="bg-brand-textDark hover:bg-brand-orange text-white font-fancy font-semibold px-5 py-2 rounded-xl transition-all duration-300 flex items-center gap-2 shadow-sm text-sm hidden sm:inline-flex">
+                <i class="fa-solid fa-user-lock text-xs"></i>
+                <span>Login</span>
+              </a>
+            </div>
+
+            <!-- Hamburger Button -->
+            <button id="menu-btn" class="block md:hidden text-brand-textDark focus:outline-none p-1 transition-colors hover:text-brand-orange">
+              <i class="fa-solid fa-bars text-xl md:text-2xl"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-cream border-t border-slate-100 flex flex-col items-center py-4 space-y-4 shadow-inner">
+          <a href="#Home" class="mobile-link text-brand-textDark hover:text-brand-orange font-fancy font-semibold text-base py-1.5 w-full text-center transition-colors">Home</a>
+          <a href="#About" class="mobile-link text-brand-textDark hover:text-brand-orange font-fancy font-semibold text-base py-1.5 w-full text-center transition-colors">About</a>
+          <a href="#Gallary" class="mobile-link text-brand-textDark hover:text-brand-orange font-fancy font-semibold text-base py-1.5 w-full text-center transition-colors">Gallery</a>
+          <a href="#Review" class="mobile-link text-brand-textDark hover:text-brand-orange font-fancy font-semibold text-base py-1.5 w-full text-center transition-colors">Review</a>
+          <a href="#Order" class="mobile-link text-brand-textDark hover:text-brand-orange font-fancy font-bold text-base py-1.5 w-full text-center sm:hidden transition-colors">Login</a>
+        </div>
+      </nav>
+
+      <!-- Hero Main Content -->
+      <div class="flex flex-col lg:flex-row items-center justify-between w-full px-6 md:px-16 lg:px-24 mt-4 md:mt-10 gap-10 flex-1 relative">
+        
+        <!-- Left Column -->
+        <div class="flex-1 text-center lg:text-left z-10">
+          <h1 class="font-fancy font-extrabold text-4xl md:text-6xl text-brand-textDark leading-tight mb-4">
+            Ab <span class="text-brand-orange">Baabu</span> Bhi —<br />Roj Thana Thayega!
+          </h1>
+          <p class="mt-6 text-sm md:text-base text-brand-textDark/80 font-sans max-w-xl mx-auto lg:mx-0 leading-relaxed text-justify mb-8">
+            Hello, we’re 'Thana-Thaya?' your new premium food delivery service. We
+            know you’re always busy. No time for cooking. So let us take care of
+            that, we’re really good at it, we promise!
+          </p>
+          <p class="font-fancy font-bold text-brand-orange text-xs md:text-sm tracking-wider uppercase mb-8">
+            HUNGRY ? — GET YOUR FOOD FAST !!!!
+          </p>
+          <div class="flex justify-center lg:justify-start">
+            <a href="add_to_cart_v3-main/index.html" class="group bg-brand-orange hover:bg-brand-hoverYellow text-white font-fancy font-semibold px-8 py-3.5 rounded-xl flex items-center gap-2 shadow-md transition-all duration-300 hover:shadow-brand-orange/30">
+              <span>Our Menu</span>
+              <i class="fa-solid fa-angle-right transition-transform duration-300 group-hover:translate-x-1.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column / Mockup Circular Logo with Spices -->
+        <div class="flex-1 flex justify-center lg:justify-end relative z-10 select-none py-10">
+          
+          <!-- Floating Herbs / Spices -->
+          <i class="fa-solid fa-leaf text-emerald-500 absolute top-8 left-16 md:left-24 text-3xl animate-float-slow opacity-90"></i>
+          <span class="absolute top-20 right-16 md:right-28 text-3xl animate-float-fast opacity-95">🌶️</span>
+          <span class="absolute bottom-16 left-24 md:left-36 text-4xl animate-float-slow opacity-95">🍊</span>
+          <i class="fa-solid fa-seedling text-amber-600 absolute bottom-28 right-20 md:right-32 text-2xl animate-float-fast opacity-80"></i>
+          <span class="absolute top-6 right-1/2 text-2xl animate-float-slow opacity-90">🍃</span>
+
+          <!-- Main circular logo plate -->
+          <div class="relative w-[280px] h-[280px] md:w-[440px] md:h-[440px] rounded-full bg-white shadow-2xl border-8 border-white p-6 flex items-center justify-center animate-[float_5s_ease-in-out_infinite]">
+            <img src="image/logo-black.png" class="w-4/5 h-4/5 object-contain" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="About" class="w-full py-16 md:py-24 bg-brand-cream flex flex-col justify-center items-center overflow-x-hidden border-t border-[#FF8A00]/5">
+      <div class="w-full px-6 md:px-16 lg:px-24 flex flex-col lg:flex-row items-center justify-between gap-12">
+        <div class="flex-1 flex justify-center">
+          <img src="image/Food-Plate.png" class="w-[280px] md:w-[440px] lg:w-[500px] object-contain drop-shadow-2xl transition-transform duration-500 hover:scale-105" />
+        </div>
+        <div class="flex-1 text-center lg:text-left">
+          <h1 class="font-fancy font-extrabold text-4xl md:text-5xl text-brand-textDark mb-2">
+            <span class="text-brand-orange">About</span> Us
+          </h1>
+          <h3 class="font-fancy font-bold text-lg md:text-xl text-brand-textDark/90 mb-6">Why Choose Us?</h3>
+          <p class="font-sans text-sm md:text-base text-brand-textDark/80 leading-relaxed text-justify mb-8">
+            At Thana Thaya, our mission is to ensure that nobody has a bad meal.
+            We are committed to connecting people with great food experiences.
+            <br /><br />
+            "Thana Thaya" is a leading global platform that allows users to
+            explore, discover, and order food from local restaurants. The
+            platform provides a comprehensive database of restaurants, cafes,
+            and eateries, offering users the ability to browse menus, read
+            reviews, and place orders for delivery or takeout.
+          </p>
+          <div class="flex justify-center lg:justify-start">
+            <a href="feedback.html" class="group bg-brand-orange hover:bg-brand-hoverYellow text-white font-fancy font-semibold px-8 py-3.5 rounded-xl flex items-center gap-2 shadow-md transition-all duration-300 hover:shadow-brand-orange/30">
+              <span>Review</span>
+              <i class="fa-solid fa-angle-right transition-transform duration-300 group-hover:translate-x-1.5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="Gallary" class="w-full py-16 md:py-24 bg-brand-cream border-t border-[#FF8A00]/5">
+      <div class="w-full px-6 md:px-16 lg:px-24">
+        <h1 class="font-fancy font-extrabold text-4xl md:text-5xl text-brand-textDark text-center mb-16 flex justify-center items-center">
+          Our <span class="text-brand-orange ml-3">Gallery</span>
+        </h1>
+
+        <!-- Desktop: 5 column layout matching mockup, tablet: 3, mobile: 1 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 justify-center">
+          <!-- Item 1 -->
+          <div class="group relative overflow-hidden rounded-2xl bg-black shadow-md border border-white/60 cursor-pointer aspect-[4/3] flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <img src="image/gallary_1.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 group-hover:opacity-40" />
+            <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+              <h3 class="text-white font-fancy font-bold text-lg mb-1 transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300">Sandwich</h3>
+              <p class="text-white/80 font-sans text-xs max-w-xs transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300 delay-75">Two slices of bread filled with delicious goodness.</p>
+            </div>
+          </div>
+          <!-- Item 2 -->
+          <div class="group relative overflow-hidden rounded-2xl bg-black shadow-md border border-white/60 cursor-pointer aspect-[4/3] flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <img src="image/gallary_2.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 group-hover:opacity-40" />
+            <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+              <h3 class="text-white font-fancy font-bold text-lg mb-1 transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300">Ice Cream</h3>
+              <p class="text-white/80 font-sans text-xs max-w-xs transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300 delay-75">Happiness is eating ice cream on a hot summer day.</p>
+            </div>
+          </div>
+          <!-- Item 3 -->
+          <div class="group relative overflow-hidden rounded-2xl bg-black shadow-md border border-white/60 cursor-pointer aspect-[4/3] flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <img src="image/gallary_3.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 group-hover:opacity-40" />
+            <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+              <h3 class="text-white font-fancy font-bold text-lg mb-1 transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300">Cup Cake</h3>
+              <p class="text-white/80 font-sans text-xs max-w-xs transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300 delay-75">Every day is a fresh cupcake kind of day.</p>
+            </div>
+          </div>
+          <!-- Item 4 -->
+          <div class="group relative overflow-hidden rounded-2xl bg-black shadow-md border border-white/60 cursor-pointer aspect-[4/3] flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <img src="image/gallary_4.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 group-hover:opacity-40" />
+            <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+              <h3 class="text-white font-fancy font-bold text-lg mb-1 transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300">Garlic Bread</h3>
+              <p class="text-white/80 font-sans text-xs max-w-xs transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300 delay-75">Crispy, buttery garlic bread toasted to golden perfection.</p>
+            </div>
+          </div>
+          <!-- Item 5 -->
+          <div class="group relative overflow-hidden rounded-2xl bg-black shadow-md border border-white/60 cursor-pointer aspect-[4/3] flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <img src="image/gallary_5.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 group-hover:opacity-40" />
+            <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+              <h3 class="text-white font-fancy font-bold text-lg mb-1 transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300">Pizza</h3>
+              <p class="text-white/80 font-sans text-xs max-w-xs transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300 delay-75">Freshly baked hot pizza with premium toppings.</p>
+            </div>
+          </div>
+          <!-- Item 6 -->
+          <div class="group relative overflow-hidden rounded-2xl bg-black shadow-md border border-white/60 cursor-pointer aspect-[4/3] flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <img src="image/gallary_6.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 group-hover:opacity-40" />
+            <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+              <h3 class="text-white font-fancy font-bold text-lg mb-1 transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300">Cake</h3>
+              <p class="text-white/80 font-sans text-xs max-w-xs transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300 delay-75">A party without cake is just a simple meeting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="Review" class="w-full py-16 md:py-24 bg-brand-cream border-t border-[#FF8A00]/5">
+      <div class="w-full px-6 md:px-16 lg:px-24">
+        <h1 class="font-fancy font-extrabold text-4xl md:text-5xl text-brand-textDark text-center mb-20 flex justify-center items-center">
+          Customer <span class="text-brand-orange ml-3">Review</span>
+        </h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <!-- Card 1 -->
+          <div class="group bg-white rounded-3xl shadow-md border border-slate-100/50 p-6 flex flex-col items-center text-center transition-all duration-500 hover:shadow-xl mt-16 relative">
+            <div class="absolute -top-16 left-1/2 transform -translate-x-1/2 w-32 h-32 rounded-full border-4 border-white overflow-hidden transition-transform duration-500 group-hover:-translate-y-3 shadow-md bg-white">
+              <img src="image/yashika.jpg" class="w-full h-full object-cover" />
+            </div>
+            <div class="pt-16 flex-1 flex flex-col items-center">
+              <h2 class="font-fancy font-bold text-[#1E293B] text-lg mb-2">MISS YASHIKA</h2>
+              <div class="text-brand-orange my-2 flex space-x-1">
+                <i class="fa-solid fa-star text-sm"></i>
+                <i class="fa-solid fa-star text-sm"></i>
+                <i class="fa-solid fa-star text-sm"></i>
+                <i class="fa-solid fa-star text-sm"></i>
+                <i class="fa-solid fa-star-half-stroke text-sm"></i>
+              </div>
+              <div class="flex space-x-4 text-slate-400 my-2 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-2 group-hover:translate-y-0">
+                <i class="fa-brands fa-facebook-f hover:text-brand-orange cursor-pointer text-sm"></i>
+                <i class="fa-brands fa-instagram hover:text-brand-orange cursor-pointer text-sm"></i>
+                <i class="fa-brands fa-twitter hover:text-brand-orange cursor-pointer text-sm"></i>
+                <i class="fa-brands fa-linkedin-in hover:text-brand-orange cursor-pointer text-sm"></i>
+              </div>
+              <p class="text-slate-650 font-sans text-sm leading-relaxed mt-2 text-justify line-clamp-4 group-hover:line-clamp-none transition-all duration-300">
+                The place was nice and classy for a quiet evening dinner. Enjoyed the ambience and the friendly service! The meal was lovely and we had a lovely time, thank you for making us so welcome.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="group bg-white rounded-3xl shadow-md border border-slate-100/50 p-6 flex flex-col items-center text-center transition-all duration-500 hover:shadow-xl mt-16 relative">
+            <div class="absolute -top-16 left-1/2 transform -translate-x-1/2 w-32 h-32 rounded-full border-4 border-white overflow-hidden transition-transform duration-500 group-hover:-translate-y-3 shadow-md bg-white">
+              <img src="image/pratish.jpg" class="w-full h-full object-cover" />
+            </div>
+            <div class="pt-16 flex-1 flex flex-col items-center">
+              <h2 class="font-fancy font-bold text-[#1E293B] text-lg mb-2">MR. PRATISH</h2>
+              <div class="text-brand-orange my-2 flex space-x-1">
+                <i class="fa-solid fa-star text-sm"></i>
+                <i class="fa-solid fa-star text-sm"></i>
+                <i class="fa-solid fa-star text-sm"></i>
+                <i class="fa-solid fa-star text-sm"></i>
+                <i class="fa-solid fa-star text-sm"></i>
+              </div>
+              <div class="flex space-x-4 text-slate-400 my-2 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-2 group-hover:translate-y-0">
+                <i class="fa-brands fa-facebook-f hover:text-brand-orange cursor-pointer text-sm"></i>
+                <i class="fa-brands fa-instagram hover:text-brand-orange cursor-pointer text-sm"></i>
+                <i class="fa-brands fa-twitter hover:text-brand-orange cursor-pointer text-sm"></i>
+                <i class="fa-brands fa-linkedin-in hover:text-brand-orange cursor-pointer text-sm"></i>
+              </div>
+              <p class="text-slate-650 font-sans text-sm leading-relaxed mt-2 text-justify line-clamp-4 group-hover:line-clamp-none transition-all duration-300">
+                This has been the best meal ever, the presentation was superb, cooked to perfection. Why go to London with this on your doorstep. Thank you for a wonderful lunch and excellent wine - we shall return!
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="group bg-white rounded-3xl shadow-md border border-slate-100/50 p-6 flex flex-col items-center text-center transition-all duration-500 hover:shadow-xl mt-16 relative">
+            <div class="absolute -top-16 left-1/2 transform -translate-x-1/2 w-32 h-32 rounded-full border-4 border-white overflow-hidden transition-transform duration-500 group-hover:-translate-y-3 shadow-md bg-white">
+              <img src="image/review_3.jpg" class="w-full h-full object-cover" />
+            </div>
+            <div class="pt-16 flex-1 flex flex-col items-center">
+              <h2 class="font-fancy font-bold text-[#1E293B] text-lg mb-2">King Kohli</h2>
+              <div class="text-brand-orange my-2 flex space-x-1">
+                <i class="fa-solid fa-star text-sm"></i>
+                <i class="fa-solid fa-star text-sm"></i>
+                <i class="fa-solid fa-star text-sm"></i>
+                <i class="fa-solid fa-star text-sm"></i>
+                <i class="fa-solid fa-star-half-stroke text-sm"></i>
+              </div>
+              <div class="flex space-x-4 text-slate-400 my-2 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-2 group-hover:translate-y-0">
+                <i class="fa-brands fa-facebook-f hover:text-brand-orange cursor-pointer text-sm"></i>
+                <i class="fa-brands fa-instagram hover:text-brand-orange cursor-pointer text-sm"></i>
+                <i class="fa-brands fa-twitter hover:text-brand-orange cursor-pointer text-sm"></i>
+                <i class="fa-brands fa-linkedin-in hover:text-brand-orange cursor-pointer text-sm"></i>
+              </div>
+              <p class="text-slate-650 font-sans text-sm leading-relaxed mt-2 text-justify line-clamp-4 group-hover:line-clamp-none transition-all duration-300">
+                Charming ambiance, diverse menu, and impeccable service make this restaurant a hidden gem. Each dish is a delightful blend of flavors, with generous portions and attentive staff. A must-visit.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="group bg-white rounded-3xl shadow-md border border-slate-100/50 p-6 flex flex-col items-center text-center transition-all duration-500 hover:shadow-xl mt-16 relative">
+            <div class="absolute -top-16 left-1/2 transform -translate-x-1/2 w-32 h-32 rounded-full border-4 border-white overflow-hidden transition-transform duration-500 group-hover:-translate-y-3 shadow-md bg-white">
+              <img src="image/review_4.jpg" class="w-full h-full object-cover" />
+            </div>
+            <div class="pt-16 flex-1 flex flex-col items-center">
+              <h2 class="font-fancy font-bold text-[#1E293B] text-lg mb-2">Great Khali</h2>
+              <div class="text-brand-orange my-2 flex space-x-1">
+                <i class="fa-solid fa-star text-sm"></i>
+                <i class="fa-solid fa-star text-sm"></i>
+                <i class="fa-solid fa-star text-sm"></i>
+                <i class="fa-solid fa-star text-sm"></i>
+                <i class="fa-solid fa-star text-sm"></i>
+              </div>
+              <div class="flex space-x-4 text-slate-400 my-2 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-2 group-hover:translate-y-0">
+                <i class="fa-brands fa-facebook-f hover:text-brand-orange cursor-pointer text-sm"></i>
+                <i class="fa-brands fa-instagram hover:text-brand-orange cursor-pointer text-sm"></i>
+                <i class="fa-brands fa-twitter hover:text-brand-orange cursor-pointer text-sm"></i>
+                <i class="fa-brands fa-linkedin-in hover:text-brand-orange cursor-pointer text-sm"></i>
+              </div>
+              <p class="text-slate-650 font-sans text-sm leading-relaxed mt-2 text-justify line-clamp-4 group-hover:line-clamp-none transition-all duration-300">
+                Charming ambiance, diverse menu, and impeccable service create a delightful dining experience. From innovative dishes to generous portions, each bite is a culinary delight. A hidden gem worth discovering.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Success Green Button matching visual mockup spec -->
+        <div class="flex justify-center mt-16">
+          <a href="feedback.html" class="bg-brand-success hover:bg-emerald-600 text-white font-fancy font-bold px-10 py-3.5 rounded-xl shadow-md shadow-[#22C55E]/15 transition-all duration-300 hover:-translate-y-0.5">
+            Feedback
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="Order" class="w-full py-16 md:py-24 bg-cover bg-center border-t border-[#FF8A00]/5" style="background-image: url('image/bg2.jpg');">
+      <div class="w-full px-6 md:px-16 lg:px-24">
+        <h1 class="font-fancy font-extrabold text-4xl md:text-5xl text-brand-textDark text-center mb-12 flex justify-center items-center">
+          <span class="text-brand-orange mr-3">Order</span> Now
+        </h1>
+
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+          <div class="flex-1 flex justify-center">
+            <img src="image/order_image.png" class="w-[280px] md:w-[440px] lg:w-[480px] object-contain drop-shadow-2xl" />
+          </div>
+          <!-- Clean glassmorphic card container -->
+          <div class="flex-1 w-full bg-white/90 backdrop-blur-md p-8 md:p-10 rounded-3xl shadow-xl border border-white/50">
+            <form id="orderForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="flex flex-col">
+                <label class="text-brand-textDark font-fancy font-semibold text-sm mb-2">Name</label>
+                <input type="text" id="orderName" placeholder="Your Name" required class="w-full h-12 px-4 rounded-xl bg-brand-cream/80 border border-slate-200 outline-none focus:border-brand-orange transition-all font-sans" />
+              </div>
+
+              <div class="flex flex-col">
+                <label class="text-brand-textDark font-fancy font-semibold text-sm mb-2">Email</label>
+                <input type="email" id="orderEmail" placeholder="Enter Email" required class="w-full h-12 px-4 rounded-xl bg-brand-cream/80 border border-slate-200 outline-none focus:border-brand-orange transition-all font-sans" />
+              </div>
+
+              <div class="flex flex-col">
+                <label class="text-brand-textDark font-fancy font-semibold text-sm mb-2">Number</label>
+                <input type="text" id="orderNumber" placeholder="Phone Number" required class="w-full h-12 px-4 rounded-xl bg-brand-cream/80 border border-slate-200 outline-none focus:border-brand-orange transition-all font-sans" />
+              </div>
+
+              <div class="flex flex-col">
+                <label class="text-brand-textDark font-fancy font-semibold text-sm mb-2">Address</label>
+                <input type="text" id="orderAddress" placeholder="Your Address" required class="w-full h-12 px-4 rounded-xl bg-brand-cream/80 border border-slate-200 outline-none focus:border-brand-orange transition-all font-sans" />
+              </div>
+
+              <div class="md:col-span-2 flex justify-start mt-4">
+                <button type="submit" class="w-full md:w-1/2 bg-brand-orange hover:bg-brand-hoverYellow text-white font-fancy font-bold py-3.5 rounded-xl shadow-md shadow-[#FF8A00]/10 transition-all duration-300">
+                  Order Now
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="Team" class="w-full py-16 md:py-24 bg-cover bg-center border-t border-[#FF8A00]/5" style="background-image: url('image/bg1.jpg');">
+      <div class="w-full px-6 md:px-16 lg:px-24">
+        <h1 class="font-fancy font-extrabold text-4xl md:text-5xl text-brand-textDark text-center mb-16 flex justify-center items-center">
+          Our <span class="text-brand-orange ml-3">Team</span>
+        </h1>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 justify-items-center">
+          <!-- Profile 1 -->
+          <div class="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-md hover:shadow-xl border border-white/50 flex flex-col items-center text-center w-full max-w-[280px] md:max-w-[320px] transition-all duration-300 hover:-translate-y-2 group">
+            <div class="w-36 h-36 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-white shadow-md mb-5 transition-transform duration-300 group-hover:scale-105">
+              <img src="image/kinsh.jpg" class="w-full h-full object-cover" />
+            </div>
+            <h2 class="font-fancy font-bold text-brand-textDark text-lg md:text-xl leading-tight mb-1">Kinshuk Khandelwal</h2>
+            <p class="text-brand-orange font-fancy font-semibold text-sm mb-4">Leader</p>
+            <div class="flex space-x-4 text-slate-400">
+              <a href="https://www.linkedin.com/in/kinshuk-khandelwal-43024b290/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-orange transition-colors"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+              <a href="https://www.instagram.com/_kinshuk._.khandelwal_?igsh=dWdscHJ4OXlqYXVi" target="_blank" rel="noopener noreferrer" class="hover:text-brand-orange transition-colors"><i class="fa-brands fa-instagram text-sm"></i></a>
+              <a href="https://www.youtube.com/@Kinshuk_Khandelwal0" target="_blank" rel="noopener noreferrer" class="hover:text-brand-orange transition-colors"><i class="fa-brands fa-youtube text-sm"></i></a>
+            </div>
+          </div>
+
+          <!-- Profile 2 -->
+          <div class="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-md hover:shadow-xl border border-white/50 flex flex-col items-center text-center w-full max-w-[280px] md:max-w-[320px] transition-all duration-300 hover:-translate-y-2 group">
+            <div class="w-36 h-36 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-white shadow-md mb-5 transition-transform duration-300 group-hover:scale-105">
+              <img src="image/lavanshu.jpg" class="w-full h-full object-cover" />
+            </div>
+            <h2 class="font-fancy font-bold text-brand-textDark text-lg md:text-xl leading-tight mb-1">Lavanshu Bansal</h2>
+            <p class="text-brand-orange font-fancy font-semibold text-sm mb-4">Developer</p>
+            <div class="flex space-x-4 text-slate-400">
+              <i class="fa-brands fa-facebook-f hover:text-brand-orange cursor-pointer text-sm transition-colors"></i>
+              <i class="fa-brands fa-twitter hover:text-brand-orange cursor-pointer text-sm transition-colors"></i>
+              <i class="fa-brands fa-instagram hover:text-brand-orange cursor-pointer text-sm transition-colors"></i>
+            </div>
+          </div>
+
+          <!-- Profile 3 -->
+          <div class="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-md hover:shadow-xl border border-white/50 flex flex-col items-center text-center w-full max-w-[280px] md:max-w-[320px] transition-all duration-300 hover:-translate-y-2 group">
+            <div class="w-36 h-36 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-white shadow-md mb-5 transition-transform duration-300 group-hover:scale-105">
+              <img src="image/kirtan.jpg" class="w-full h-full object-cover" />
+            </div>
+            <h2 class="font-fancy font-bold text-brand-textDark text-lg md:text-xl leading-tight mb-1">Kirtan Gupta</h2>
+            <p class="text-brand-orange font-fancy font-semibold text-sm mb-4">Developer</p>
+            <div class="flex space-x-4 text-slate-400">
+              <i class="fa-brands fa-facebook-f hover:text-brand-orange cursor-pointer text-sm transition-colors"></i>
+              <i class="fa-brands fa-twitter hover:text-brand-orange cursor-pointer text-sm transition-colors"></i>
+              <i class="fa-brands fa-instagram hover:text-brand-orange cursor-pointer text-sm transition-colors"></i>
+            </div>
+          </div>
+
+          <!-- Profile 4 -->
+          <div class="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-md hover:shadow-xl border border-white/50 flex flex-col items-center text-center w-full max-w-[280px] md:max-w-[320px] transition-all duration-300 hover:-translate-y-2 group">
+            <div class="w-36 h-36 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-white shadow-md mb-5 transition-transform duration-300 group-hover:scale-105">
+              <img src="image/WhatsApp Image 2024-02-07 at 11.22.51 AM.jpeg" class="w-full h-full object-cover" />
+            </div>
+            <h2 class="font-fancy font-bold text-brand-textDark text-lg md:text-xl leading-tight mb-1">Mayank Garg</h2>
+            <p class="text-brand-orange font-fancy font-semibold text-sm mb-4">Developer</p>
+            <div class="flex space-x-4 text-slate-400">
+              <i class="fa-brands fa-facebook-f hover:text-brand-orange cursor-pointer text-sm transition-colors"></i>
+              <i class="fa-brands fa-twitter hover:text-brand-orange cursor-pointer text-sm transition-colors"></i>
+              <i class="fa-brands fa-instagram hover:text-brand-orange cursor-pointer text-sm transition-colors"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="w-full bg-[#1E293B] py-16 text-slate-300 border-t border-slate-800">
+      <div class="w-full px-6 md:px-16 lg:px-24 grid grid-cols-2 md:grid-cols-4 gap-8 text-center md:text-left">
+        <div class="flex flex-col items-center md:items-start">
+          <h2 class="font-fancy font-bold text-lg text-white mb-4">Location</h2>
+          <p class="my-1.5 hover:text-brand-orange transition-colors cursor-pointer font-sans">Sri Lanka</p>
+          <p class="my-1.5 hover:text-brand-orange transition-colors cursor-pointer font-sans">USA</p>
+          <p class="my-1.5 hover:text-brand-orange transition-colors cursor-pointer font-sans">India</p>
+          <p class="my-1.5 hover:text-brand-orange transition-colors cursor-pointer font-sans">Japan</p>
+          <p class="my-1.5 hover:text-brand-orange transition-colors cursor-pointer font-sans">Italy</p>
+        </div>
+
+        <div class="flex flex-col items-center md:items-start text-center md:text-left">
+          <h2 class="font-fancy font-bold text-lg text-white mb-4">Contact At</h2>
+          <p class="my-1 font-fancy font-semibold text-white">Kinshuk Khandelwal</p>
+          <p class="my-1.5 font-sans">+91 8058442748</p>
+          <p class="my-1.5 hover:text-brand-orange transition-colors cursor-pointer font-sans">herekinshuk@gmail.com</p>
+        </div>
+
+        <div class="flex flex-col items-center md:items-start">
+          <h2 class="font-fancy font-bold text-lg text-white mb-4">Our Service</h2>
+          <p class="my-1.5 font-sans">Fast Delivery</p>
+          <p class="my-1.5 font-sans">Easy Payment</p>
+          <p class="my-1.5 font-sans">24 x 7 Services</p>
+        </div>
+
+        <div class="flex flex-col items-center md:items-start">
+          <h2 class="font-fancy font-bold text-lg text-white mb-4">Follow Us</h2>
+          <div class="flex space-x-4 mt-2">
+            <a href="https://www.youtube.com/@Kinshuk_Khandelwal0" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-brand-orange transition-colors">
+              <i class="fa-brands fa-youtube text-xl"></i>
+            </a>
+            <a href="https://www.instagram.com/_kinshuk._.khandelwal_?igsh=dWdscHJ4OXlqYXVi" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-brand-orange transition-colors">
+              <i class="fa-brands fa-instagram text-xl"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/kinshuk-khandelwal-43024b290/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-brand-orange transition-colors">
+              <i class="fa-brands fa-linkedin-in text-xl"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full px-6 md:px-16 lg:px-24 mt-10 pt-6 border-t border-slate-800 flex items-center justify-center text-sm text-slate-500 font-sans">
+        <div>Design by <span class="text-rose-500"><i class="fa-solid fa-face-grin"></i></span> <strong class="text-slate-300 ml-1">four POORNIMISTS</strong></div>
+      </div>
+    </footer>
+    <script>
+      // Load saved order profile details on mount
+      document.addEventListener("DOMContentLoaded", () => {
+        const savedProfile = localStorage.getItem("userProfile");
+        if (savedProfile) {
+          const profile = JSON.parse(savedProfile);
+          if (profile.name) document.getElementById("orderName").value = profile.name;
+          if (profile.email) document.getElementById("orderEmail").value = profile.email;
+          if (profile.number) document.getElementById("orderNumber").value = profile.number;
+          if (profile.address) document.getElementById("orderAddress").value = profile.address;
+        }
+
+        // Form submit handler
+        const form = document.getElementById("orderForm");
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const profile = {
+            name: document.getElementById("orderName").value,
+            email: document.getElementById("orderEmail").value,
+            number: document.getElementById("orderNumber").value,
+            address: document.getElementById("orderAddress").value
+          };
+          localStorage.setItem("userProfile", JSON.stringify(profile));
+          window.location.href = "add_to_cart_v3-main/index.html";
+        });
+
+        // Hamburger Menu Toggle
+        const menuBtn = document.getElementById("menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const mobileLinks = document.querySelectorAll(".mobile-link");
+
+        menuBtn.addEventListener("click", () => {
+          mobileMenu.classList.toggle("hidden");
+        });
+
+        // Close mobile menu on link click
+        mobileLinks.forEach(link => {
+          link.addEventListener("click", () => {
+            mobileMenu.classList.add("hidden");
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

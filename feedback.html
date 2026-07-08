@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thana-Thaya? | Feedback</title>
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                orange: '#FF8A00',
+                hoverOrange: '#d97706',
+                cream: '#FFF9F2',
+                textDark: '#1E293B',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              fancy: ['Poppins', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+      integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+</head>
+<body class="bg-brand-cream font-sans min-h-screen flex items-center justify-center p-4 antialiased">
+    
+    <form action="https://formspree.io/f/mdoqzolp" method="POST" class="bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-slate-100/50 max-w-md w-full relative">
+        
+        <!-- Back Link -->
+        <a href="style.html" class="absolute top-6 left-6 flex items-center justify-center w-9 h-9 bg-brand-cream/80 border border-slate-200 hover:border-brand-orange hover:text-brand-orange rounded-lg shadow-sm transition-all duration-200" title="Back to Home">
+            <i class="fa-solid fa-arrow-left text-sm"></i>
+        </a>
+
+        <h1 class="text-2xl md:text-3xl font-fancy font-bold text-brand-textDark text-center mb-8 mt-6">Feedback Form</h1>
+
+        <div class="mb-5">
+            <label class="block text-brand-textDark font-fancy font-semibold text-sm mb-2">
+                Your Email:
+            </label>
+            <input type="email" name="email" placeholder="example@email.com" required class="w-full h-12 px-4 rounded-xl bg-brand-cream/80 border border-slate-200 outline-none focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/10 transition-all font-sans">
+        </div>
+
+        <div class="mb-6">
+            <label class="block text-brand-textDark font-fancy font-semibold text-sm mb-2">
+                Your Message:
+            </label>
+            <textarea name="message" placeholder="Type your feedback here..." required class="w-full h-32 p-4 rounded-xl bg-brand-cream/80 border border-slate-200 outline-none focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/10 transition-all resize-none font-sans"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-brand-orange hover:bg-brand-hoverOrange text-white font-fancy font-bold h-12 rounded-xl shadow-md transition-all duration-300 hover:shadow-brand-orange/20">Send Feedback</button>
+    </form>
+
+</body>
+</html>

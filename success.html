@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thana-Thaya? | Payment Successful</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            orange: '#FF8A00',
+            hoverOrange: '#d97706',
+            cream: '#FFF9F2',
+            textDark: '#1E293B',
+            success: '#22C55E',
+          }
+        },
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
+          fancy: ['Poppins', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+  integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+/>
+</head>
+<body class="bg-brand-cream font-sans min-h-screen flex items-center justify-center p-4 antialiased">
+<div class="bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-slate-100/55 max-w-md w-full text-center flex flex-col items-center">
+    
+    <!-- Success Animated Icon using exact success green code -->
+    <div class="w-20 h-20 bg-emerald-50 text-brand-success rounded-full flex items-center justify-center mb-6 shadow-sm border border-emerald-100/60 animate-bounce">
+        <i class="fa-solid fa-circle-check text-5xl"></i>
+    </div>
+
+    <h2 class="text-2xl md:text-3xl font-fancy font-bold text-brand-textDark mb-3">Payment Successful</h2>
+    <p class="text-slate-500 font-sans text-sm md:text-base mb-8">Your payment has been successfully processed.</p>
+    
+    <a href="style.html" id="go-back-btn" class="w-full bg-brand-orange hover:bg-brand-hoverOrange text-white font-fancy font-bold py-3.5 rounded-xl shadow-md transition-all duration-300 hover:shadow-brand-orange/20 text-center">
+        Go Back
+    </a>
+</div>
+</body>
+</html>

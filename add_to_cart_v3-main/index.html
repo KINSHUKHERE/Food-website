@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thana-Thaya? | Our Menu</title>
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                orange: '#FF8A00',
+                hoverOrange: '#d97706',
+                cream: '#FFF9F2',
+                textDark: '#1E293B',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              fancy: ['Poppins', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+      integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-brand-cream font-sans min-h-screen text-brand-textDark antialiased overflow-x-hidden">
+    
+    <!-- Main Page Container with transition wrapper -->
+    <div class="container-wrapper min-h-screen w-full flex flex-col justify-start">
+        <div class="w-full px-6 md:px-16 lg:px-24 py-6 md:py-10">
+            
+            <!-- Header -->
+            <header class="flex justify-between items-center border-b border-[#FF8A00]/10 pb-6 mb-8">
+                <!-- Back Link & Title -->
+                <div class="flex items-center gap-4">
+                    <a href="../style.html" class="flex items-center justify-center w-10 h-10 bg-white border border-slate-200 hover:border-brand-orange hover:text-brand-orange rounded-xl shadow-sm transition-all duration-200" title="Back to Home">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                    <h1 class="title font-fancy font-extrabold text-brand-textDark text-xl md:text-3xl leading-tight">
+                        BABU KO KYA KHAANA HAI!
+                    </h1>
+                </div>
+
+                <!-- Shopping Cart Icon Badge -->
+                <div class="icon-cart relative cursor-pointer w-12 h-12 bg-white border border-slate-200 rounded-xl shadow-sm flex items-center justify-center transition-all duration-300 hover:border-brand-orange hover:shadow-md">
+                    <svg class="w-6 h-6 text-brand-textDark transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 20">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0 0h8m-8 0-1-4m9 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-9-4h10l2-7H3m2 7L3 4m0 0-.792-3H1"/>
+                    </svg>
+                    <span class="absolute -top-2 -right-2 bg-rose-500 text-white font-fancy font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center border-2 border-white shadow-sm">0</span>
+                </div>
+            </header>
+
+            <!-- Products List (injected by app.js) -->
+            <div class="listProduct grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
+                <!-- Injected dynamically by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Sliding Cart Drawer -->
+    <div class="cartTab fixed top-0 right-0 bottom-0 w-[420px] max-w-full bg-[#1E293B] border-l border-slate-800 shadow-2xl z-50 grid grid-rows-[70px_1fr_70px] overflow-hidden">
+        <h1 class="font-fancy font-bold text-white text-xl md:text-2xl px-6 py-5 border-b border-slate-800 flex items-center justify-between">
+            <span>Shopping Cart</span>
+        </h1>
+        
+        <!-- Cart Items List (injected by app.js) -->
+        <div class="listCart overflow-y-auto px-6 py-4">
+            <!-- Injected dynamically by JS -->
+        </div>
+
+        <!-- Footer Actions inside Drawer -->
+        <div class="btn grid grid-cols-2 h-full border-t border-slate-800">
+            <button class="close bg-slate-800 hover:bg-slate-700 text-slate-350 font-fancy font-semibold transition-colors uppercase tracking-wider text-sm border-r border-slate-750">CLOSE</button>
+            <a href="../pay.html" class="block h-full">
+                <button class="checkOut w-full h-full bg-brand-orange hover:bg-brand-hoverOrange text-white font-fancy font-bold transition-colors uppercase tracking-wider text-sm">Check Out</button>
+            </a>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

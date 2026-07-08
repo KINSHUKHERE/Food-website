@@ -1,0 +1,19 @@
+/* Drawer animations and transitions for cart */
+.cartTab {
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.showCart .cartTab {
+  transform: translateX(0);
+}
+
+.container-wrapper {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 1024px) {
+  body.showCart .container-wrapper {
+    transform: translateX(-150px);
+  }
+}
